@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Hamper Lovers | Packed with Happiness</title>
+    <!-- FontAwesome for Elegant Layout Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --color-bg-deep: #0b090a;
+            --color-bg-card: #161214;
+            --color-brand-pink: #ffb3c1;
+            --color-accent-rose: #ff4d6d;
+            --color-text-bright: #ffffff;
+            --color-text-muted: #a7a2a5;
+            --color-border: #2b1f24;
+            --padding-desktop: 40px;
+            --padding-mobile: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg-deep);
+            color: var(--color-text-bright);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header Bar */
+        header {
+            background-color: var(--color-bg-card);
+            padding: 20px var(--padding-desktop);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-bright);
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--color-brand-pink);
+        }
+
+        nav a {
+            color: var(--color-text-bright);
+            text-decoration: none;
+            margin-left: var(--padding-mobile);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-brand-pink);
+        }
+
+        /* Hero Showcase Section */
+        .hero-banner {
+            padding: 90px var(--padding-desktop);
+            text-align: center;
+            background: linear-gradient(rgba(11, 9, 10, 0.85), rgba(11, 9, 10, 0.9)), 
+                        url('https://picsum.photos') center/cover no-repeat;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .tagline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(255, 179, 193, 0.15);
+            color: var(--color-brand-pink);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: var(--padding-mobile);
+            letter-spacing: 1px;
+        }
+
+        .hero-banner h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .hero-banner p {
+            color: var(--color-text-muted);
+            font-size: 17px;
+            max-width: 620px;
+            margin: 0 auto 25px auto;
+        }
+
+        /* Quick Features Strip */
+        .value-propositions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--padding-mobile);
+            padding: var(--padding-desktop);
+            background-color: var(--color-bg-card);
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .prop-item i {
+            font-size: 26px;
+            color: var(--color-accent-rose);
+            margin-bottom: 12px;
+        }
+
+        .prop-item h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .prop-item p {
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+
+        /* Product Gallery Collection Section */
+        .collection-showcase {
+            padding: var(--padding-desktop);
+        }
+
+        .collection-title {
+            font-size: 26px;
+            margin-bottom: var(--padding-desktop);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .collection-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 2px;
+            background-color: var(--color-accent-rose);
+            margin: 12px auto 0 auto;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .boutique-card {
+            background-color: var(--color-bg-card);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .boutique-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-brand-pink);
+        }
+
+        .card-media {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #1a1518;
+        }
+
+        .card-details {
+            padding: var(--padding-mobile);
+        }
+
+        .card-details h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-details p {
+            color: var(--color-text-muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .btn-action-link {
+            display: inline-block;
+            width: 100%;
+            padding: 11px;
+            background-color: transparent;
+            border: 1px solid var(--color-accent-rose);
+            color: var(--color-accent-rose);
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-action-link:hover {
+            background-color: var(--color-accent-rose);
+            color: var(--color-text-bright);
+        }
+
+        /* Order Direct Consultation Form */
+        .order-inquiry-box {
+            background-color: var(--color-bg-card);
+            padding: 60px var(--padding-desktop);
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .form-layout-frame {
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .field-row {
+            margin-bottom: 18px;
+        }
+
+        .field-row label {
+            display: block;
+            font-size: 12px;
+            color: var(--color-text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-row input, .field-row textarea, .field-row select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--color-bg-deep);
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            color: var(--color-text-bright);
+            font-size: 14px;
+        }
+
+        .field-row input:focus, .field-row textarea:focus, .field-row select:focus {
+            border-color: var(--color-brand-pink);
+            outline: none;
+        }
+
+        .btn-form-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--color-accent-rose);
+            color: var(--color-text-bright);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-form-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer Info segment */
+        footer {
+            padding: var(--padding-mobile) var(--padding-desktop);
+            text-align: center;
+            font-size: 13px;
+            color: var(--color-text-muted);
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Responsive Mobile Styling overrides */
+        @media (max-width: 600px) {
+            header {
+                padding: 16px var(--padding-mobile);
+            }
+            .hero-banner {
+                padding: 60px var(--padding-mobile);
+            }
+            .hero-banner h1 {
+                font-size: 30px;
+            }
+            .collection-showcase, .order-inquiry-box {
+                padding: 40px var(--padding-mobile);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Layout -->
+    <header>
+        <a href="#" class="brand-logo">Hamper<span>Lovers</span></a>
+        <nav>
+            <a href="#catalog">Collections</a>
+            <a href="#order">Custom Order</a>
+        </nav>
+    </header>
+
+    <!-- Hero Showcase Area -->
+    <section class="hero-banner">
+        <span class="tagline-badge"><i class="fa-solid fa-heart"></i> Made with love, packed with happiness</span>
+        <h1>Customized Hampers For Every Special Moment</h1>
+        <p>Expertly curated premium bundles designed thoughtfully for Birthdays, Anniversaries, and beautiful surprises.</p>
+    </section>
+
+    <!-- Core Features Information Strip -->
+    <section class="value-propositions">
+        <div class="prop-item">
+            <i class="fa-solid fa-cake-candles"></i>
+            <h3>Birthday Boxes</h3>
+            <p>Celebrate your milestones with fully themed and personalized selections</p>
+        </div>
+        <div class="prop-item">
+            <i class="fa-solid fa-champagne-glasses"></i>
+            <h3>Anniversary Sets</h3>
+            <p>Elegant design bundles crafted carefully to toast lasting partnerships</p>
+        </div>
+        <div class="prop-item">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Surprise Gifts</h3>
+            <p>Unique curations tailored specifically to stun and delight your loved ones</p>
+        </div>
+        <div class="prop-item">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Fully Curated</h3>
+            <p>Thoughtfully selected and packed with meticulous care from start to finish</p>
+        </div>
+    </section>
+
+    <!-- Product Showcase Gallery Catalog Section -->
+    <section id="catalog" class="collection-showcase">
+        <h2 class="collection-title">Featured Curations</h2>
+        <div class="showcase-grid">
+            <!-- Boutique Item 1 -->
+            <div class="boutique-card">
+                <img src="https://picsum.photos" alt="Classic Mens Apparel Hamper" class="card-media">
+                <div class="card-details">
+                    <h3>The Gentlemen's Apparel Box</h3>
+                    <p>Sophisticated style sets holding premium shirts, fragrances, and fine accessories arranged flawlessly.</p>
+                    <a href="#order" class="btn-action-link">Inquire Package</a>
+                </div>
+            </div>
+            <!-- Boutique Item 2 -->
+            <div class="boutique-card">
+                <img src="https://picsum.photos" alt="Midnight Date Celebration Box" class="card-media">
+                <div class="card-details">
+                    <h3>The Romantic Date Display</h3>
+                    <p>Premium dark-themed boxes illuminated with custom fairy lights and tailored date-night keepsakes.</p>
+                    <a href="#order" class="btn-action-link">Inquire Package</a>
+                </div>
+            </div>
+            <!-- Boutique Item 3 -->
+            <div class="boutique-card">
+                <img src="https://picsum.photos" alt="Custom Keepsake Frame Box" class="card-media">
+                <div class="card-details">
+                    <h3>The Photo Collage Keepsake</h3>
+                    <p>Beautiful presentation displays structured nicely around your personalized mosaic photo frames.</p>
+                    <a href="#order" class="btn-action-link">Inquire Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Booking Order Inquiry Form -->
+    <section id="order" class="order-inquiry-box">
+        <h2 class="collection-title">Request a Custom Creation</h2>
+        <p style="color: var(--color-text-muted); margin-bottom: 30px;">Let us help you handcraft the perfect expression of happiness. Share your vision below.</p>
+        <div class="form-layout-frame">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Your design request has been sent to Gift Hamper Lovers!');">
+                <div class="field-row">
+                    <label for="clientName">Your Name</label>
+                    <input type="text" id="clientName" required placeholder="Enter your full name">
+                </div>
+                <div class="field-row">
+                    <label for="giftType">Occasion Category</label>
+                    <select id="giftType" required>
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="birthday">Birthday Surprise Box</option>
+                        <option value="anniversary">Anniversary Hamper</option>
+                        <option value="apparel">Apparel & Style Box</option>
+                        <option value="custom">Other Custom Curation</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="specifications">Aesthetic Preferences & Details</label>
+                    <textarea id="specifications" rows="4" required placeholder="Describe any specific color schemes, favorite treats, clothing sizes, or personalized messages..."></textarea>
+                </div>
+                <button type="submit" class="btn-form-submit">Send Design Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Site Footer Section -->
+    <footer>
+        <p>&copy; 2026 Gift Hamper Lovers. Delivering happiness, beautifully packed for your special moments.</p>
+    </footer>
+
+</body>
+</html>
